@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-352-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3522",
+  "ontologySha256": "257adab795994ea22361f3f75cf91197e272cf2e05e0c4ca506f26c4c9a71c5a",
+  "ontologyMetadataSha256": "039f0ae1329f2faaebedfac28381bad17df5fb1c53db18fcdead0b8c1599a791",
+  "sdkTreeSha256": "f716eacfe5e0ef12b1fff51a973373ae5c02f779bb902f90fb68012820e27244",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0807626f064eb1159b39a4b3243d2753dac41ac55dc1d38dfb94b19a8eb93d41"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fea6fd5144865c0b4f8c640c6bcb9d88f76b84547efae796799b838fb7e5bd0c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2bd4acbfa354ce38da8010b07256b82ab26eceb5122ad48d34c05a91d914c527"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "3dbcece4b9d6d9df7682f8fa11689d32f77c43e1965a7e261adc78ddc7a7fbac"
+    },
+    {
+      "path": "sdk/ontology/actions/approveTestResult.ts",
+      "sha256": "80f9b330fe27d1be74e6f48445690546cc37fc245bd6854e988c3897e58897b5"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateFaultTicket.ts",
+      "sha256": "a8260f31ac642bc717ab6c256c4d2cf2ce05ff6b437e427c40ef2b7a1022ebd3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceDecision.ts",
+      "sha256": "599063c3cb2e69c5051882ed4e1b2fedd900566a5b652fbdcdeb1eff49defe15"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTechnician.ts",
+      "sha256": "8d3726c99d6b530f26456b557c0bd5e0059d507bdcb0ec2372993d321c554c33"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "adedf66e41e32d2234d4dbbee818cd4f835e60d9f09ba4a6359e7d98da2a536a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0e6928198a7bbf262c80741d27d7ad512957346722c0346be385a39d9cdb779a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "fb78eb06df7eae23d7baaadcd3d548764d2d6e6e2121ed3e23a704bb7df79543"
+    },
+    {
+      "path": "sdk/ontology/objects/FaultTriageTicket.ts",
+      "sha256": "a1066af9c5c1633bd6b0c413e5e2118ee74b4c188cd04507663fa772cb49e049"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "04b9ee2482c215f9302335b571ba725b798d9932ca4bf0091df4e3ce18184734"
+    },
+    {
+      "path": "sdk/ontology/objects/NetworkPlanningRecord.ts",
+      "sha256": "9e41322e3c27aa1e46ec53874b49fb642d68316d30b28c315bd956bd41a0733b"
+    },
+    {
+      "path": "sdk/ontology/objects/TelecomEngineeringTechnician.ts",
+      "sha256": "0426a17c3402fb0e006fe3aabfc127999a2a58df81af5d2c611b05bcd99f0ea8"
+    },
+    {
+      "path": "sdk/ontology/objects/TestResultRecord.ts",
+      "sha256": "e0094f2d82ea5a44c2e123c2991bc0833ecf8c577835c53987fa770dc03010d3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
