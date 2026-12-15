@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3522
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.telecomengineeringtechnicians.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3522")
+  (:iri-base "https://itonami.cloud/ns/telecom-engineering-technicians#")
+
+  (class :telecom-engineering-technicians/TelecomEngineeringTechnician
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-technicians/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-technicians/entityId)
+    (:required [:telecom-engineering-technicians/entityId :telecom-engineering-technicians/technicianName :telecom-engineering-technicians/iscoCode :telecom-engineering-technicians/certificationLevel :telecom-engineering-technicians/registrationTimestamp :telecom-engineering-technicians/activeStatus])
+    (:invariant "An advisor recommendation must reference exactly one technician and one operation type from the closed vocabulary.")
+    (:meaning "Cognitive advisor that evaluates technician operations and produces recommendations before governance review."))
+
+  (class :telecom-engineering-technicians/NetworkPlanningRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-technicians/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-technicians/entityId)
+    (:required [:telecom-engineering-technicians/entityId :telecom-engineering-technicians/planningTitle :telecom-engineering-technicians/coverageArea :telecom-engineering-technicians/estimatedDurationDays :telecom-engineering-technicians/budgetAllocation :telecom-engineering-technicians/createdTimestamp])
+    (:invariant "A governor decision must be issued within the same langgraph cycle as its corresponding advisor recommendation.")
+    (:meaning "Governance authority that approves, holds, or rejects operations based on advisor recommendations and policy constraints."))
+
+  (class :telecom-engineering-technicians/FaultTriageTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-technicians/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-technicians/entityId)
+    (:required [:telecom-engineering-technicians/entityId :telecom-engineering-technicians/faultDescription :telecom-engineering-technicians/severityLevel :telecom-engineering-technicians/diagnosisNotes :telecom-engineering-technicians/resolutionTimestamp :telecom-engineering-technicians/escalatedFlag])
+    (:invariant "An operation must transition through phases sequentially; no phase may be skipped or revisited without explicit governance override.")
+    (:meaning "State machine phase tracking the lifecycle of a technician operation through intake, advise, govern, decide, and commit/hold stages."))
+
+  (class :telecom-engineering-technicians/TestResultRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-technicians/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-technicians/entityId)
+    (:required [:telecom-engineering-technicians/entityId :telecom-engineering-technicians/testCategory :telecom-engineering-technicians/measuredValue :telecom-engineering-technicians/unitOfMeasure :telecom-engineering-technicians/passThreshold :telecom-engineering-technicians/testTimestamp])
+    (:invariant "Every physics spec must define at least one measurable probe with a defined pass/fail threshold.")
+    (:meaning "Specification of process-physics constraints and probe definitions used by the robotics solver for simulation validation."))
+
+  (class :telecom-engineering-technicians/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-technicians/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-technicians/entityId)
+    (:required [:telecom-engineering-technicians/entityId :telecom-engineering-technicians/decisionOutcome :telecom-engineering-technicians/governorRationale :telecom-engineering-technicians/decisionTimestamp :telecom-engineering-technicians/humanApprovalRequired])
+    (:invariant "A ledger commitment cannot be modified or deleted once written; it is append-only.")
+    (:meaning "Immutable commitment record that binds a governance decision to the audit ledger for non-repudiation."))
+
+  (class :telecom-engineering-technicians/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:telecom-engineering-technicians/DomainGovernedArtifact])
+    (:primary-key :telecom-engineering-technicians/entityId)
+    (:required [:telecom-engineering-technicians/entityId :telecom-engineering-technicians/operationType :telecom-engineering-technicians/actorIdentifier :telecom-engineering-technicians/ledgerTimestamp :telecom-engineering-technicians/immutableFlag])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable ledger entry recording a governed operation for compliance and traceability."))
+
+  (relation :telecom-engineering-technicians/technicianAssignedToPlanning
+    (:from :telecom-engineering-technicians/TelecomEngineeringTechnician)
+    (:to :telecom-engineering-technicians/NetworkPlanningRecord)
+    (:foreign-key :telecom-engineering-technicians/entityId))
+
+  (relation :telecom-engineering-technicians/faultTriageAssignedToTechnician
+    (:from :telecom-engineering-technicians/FaultTriageTicket)
+    (:to :telecom-engineering-technicians/TelecomEngineeringTechnician)
+    (:foreign-key :telecom-engineering-technicians/entityId))
+
+  (relation :telecom-engineering-technicians/testResultProducedByTechnician
+    (:from :telecom-engineering-technicians/TestResultRecord)
+    (:to :telecom-engineering-technicians/TelecomEngineeringTechnician)
+    (:foreign-key :telecom-engineering-technicians/entityId))
+
+  (relation :telecom-engineering-technicians/governanceDecisionForTestResult
+    (:from :telecom-engineering-technicians/GovernanceDecision)
+    (:to :telecom-engineering-technicians/TestResultRecord)
+    (:foreign-key :telecom-engineering-technicians/entityId))
+
+  (relation :telecom-engineering-technicians/auditLedgerRecordsDecision
+    (:from :telecom-engineering-technicians/AuditLedgerEntry)
+    (:to :telecom-engineering-technicians/GovernanceDecision)
+    (:foreign-key :telecom-engineering-technicians/entityId))
+
+  (action :telecom-engineering-technicians/register-technician
+    (:target :telecom-engineering-technicians/TelecomEngineeringTechnician)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new telecommunications engineering technician with certification and ISCO-08 code 3522 assignment."))
+
+  (action :telecom-engineering-technicians/approve-test-result
+    (:target :telecom-engineering-technicians/TestResultRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a remote test-result record after governance review, transitioning it to validated status."))
+
+  (action :telecom-engineering-technicians/escalate-fault-ticket
+    (:target :telecom-engineering-technicians/FaultTriageTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a fault triage ticket to a higher governance authority when severity or complexity exceeds technician scope."))
+
+  (action :telecom-engineering-technicians/record-governance-decision
+    (:target :telecom-engineering-technicians/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an approve, hold, or reject decision from the governor for a technician operation."))
+
+  (action :telecom-engineering-technicians/append-audit-entry
+    (:target :telecom-engineering-technicians/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit ledger entry recording a governed operation for compliance traceability."))
+
+)
