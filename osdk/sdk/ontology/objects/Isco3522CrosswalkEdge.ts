@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TelecomEngineeringTechnician } from './TelecomEngineeringTechnician.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
+import type { Isco3522ConceptNode } from './Isco3522ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TestResultRecord {
+export namespace Isco3522CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredValue'
-    | 'passThreshold'
-    | 'testCategory'
-    | 'testTimestamp'
-    | 'unitOfMeasure'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governanceDecisions: $SingleLinkAccessor<GovernanceDecision>;
-    readonly producingTechnicians: TelecomEngineeringTechnician.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3522ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace TestResultRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace TestResultRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'MappingRelation'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passThreshold: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestTimestamp'
+     *   display name: 'TargetConceptCode'
      */
-    readonly testTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace TestResultRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TestResultRecord, TestResultRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3522CrosswalkEdge, Isco3522CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestResultRecord.Props = keyof TestResultRecord.Props,
-  > = $Osdk.Instance<TestResultRecord, OPTIONS, K>;
+    K extends keyof Isco3522CrosswalkEdge.Props = keyof Isco3522CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3522CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestResultRecord.Props = keyof TestResultRecord.Props,
+    K extends keyof Isco3522CrosswalkEdge.Props = keyof Isco3522CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TestResultRecord extends $ObjectTypeDefinition {
+export interface Isco3522CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TestResultRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3522CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TestResultRecord.ObjectSet;
-    props: TestResultRecord.Props;
-    linksType: TestResultRecord.Links;
-    strictProps: TestResultRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TestResultRecord';
-    description: 'A remote test-result record produced by a technician during network monitoring or validation.';
-    displayName: 'Test Result Record';
+    objectSet: Isco3522CrosswalkEdge.ObjectSet;
+    props: Isco3522CrosswalkEdge.Props;
+    linksType: Isco3522CrosswalkEdge.Links;
+    strictProps: Isco3522CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3522CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3522 concepts to external registries.';
+    displayName: 'ISCO-3522 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface TestResultRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceDecisions: $ObjectMetadata.Link<GovernanceDecision, false>;
-      producingTechnicians: $ObjectMetadata.Link<TelecomEngineeringTechnician, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3522ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface TestResultRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface TestResultRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'MappingRelation'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      passThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      testCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestTimestamp'
+       *   display name: 'TargetConceptCode'
        */
-      testTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'TargetSchemeCode'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface TestResultRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TestResultRecord';
+    rid: 'ri.Isco3522CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TestResultRecord = {
+export const Isco3522CrosswalkEdge = {
   type: 'object',
-  apiName: 'TestResultRecord',
+  apiName: 'Isco3522CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TestResultRecord',
+    rid: 'ri.Isco3522CrosswalkEdge',
   },
-} satisfies TestResultRecord & { internalDoNotUseMetadata: { rid: string } } as TestResultRecord;
+} satisfies Isco3522CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3522CrosswalkEdge;

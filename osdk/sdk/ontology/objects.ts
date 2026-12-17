@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { FaultTriageTicket } from './objects/FaultTriageTicket.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { NetworkPlanningRecord } from './objects/NetworkPlanningRecord.js';
-export { TelecomEngineeringTechnician } from './objects/TelecomEngineeringTechnician.js';
-export { TestResultRecord } from './objects/TestResultRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco3522ConceptNode } from './objects/Isco3522ConceptNode.js';
+export { Isco3522CrosswalkEdge } from './objects/Isco3522CrosswalkEdge.js';
+export { Isco3522Receipt } from './objects/Isco3522Receipt.js';
+export { Isco3522SchemeEntry } from './objects/Isco3522SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
